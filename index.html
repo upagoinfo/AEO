@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UPAGO · AEO Intelligence Report 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* ── UPAGO Brand Palette ── */
+            --blue:        #3F6FE8;   /* primario dominante */
+            --blue-light:  #AEC8E9;   /* azul cielo secundario */
+            --green:       #7AC68C;   /* verde menta */
+            --green-lime:  #A8FF9C;   /* verde lima vibrante */
+            --coral:       #C16565;   /* rojo coral acento */
+            --cream:       #E8E8DF;   /* off-white/crema */
+            --ink:         #2B2B27;   /* casi negro cálido */
+
+            /* ── UI tokens ── */
+            --bg:          #F4F4EF;   /* fondo general (cremoso) */
+            --bg-white:    #FFFFFF;
+            --surface:     #FFFFFF;
+            --surface-2:   #F0F0EA;
+            --border:      rgba(43,43,39,0.09);
+            --border-blue: rgba(63,111,232,0.2);
+
+            --text-1:      #2B2B27;
+            --text-2:      #5A5A52;
+            --text-3:      #9A9A90;
+
+            --radius:      18px;
+            --radius-lg:   28px;
+            --radius-xl:   40px;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-1);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════
+           HERO
+        ══════════════════════════════ */
+        .hero {
+            position: relative;
+            background: var(--blue);
+            overflow: hidden;
+            padding: 96px 24px 110px;
+            text-align: center;
+        }
+
+        /* Patrones gráficos on-brand: círculos grandes translúcidos */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px; right: -120px;
+            width: 480px; height: 480px;
+            border-radius: 50%;
+            background: rgba(168,255,156,0.12);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px; left: -80px;
+            width: 360px; height: 360px;
+            border-radius: 50%;
+            background: rgba(174,200,233,0.15);
+            pointer-events: none;
+        }
+
+        /* Grid sutil */
+        .hero-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+            background-size: 52px 52px;
+            pointer-events: none;
+        }
+
+        .hero-inner { position: relative; max-width: 860px; margin: 0 auto; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 100px;
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.25);
+            color: rgba(255,255,255,0.9);
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        .dot-live {
+            width: 6px; height: 6px; border-radius: 50%;
+            background: var(--green-lime);
+            animation: blink 2s infinite;
+        }
+        @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+        .hero-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(38px, 6.5vw, 80px);
+            font-weight: 800;
+            line-height: 1.0;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+
+        .hero-title .accent {
+            color: var(--green-lime);
+        }
+
+        .hero-sub {
+            margin-top: 20px;
+            font-size: 17px;
+            font-weight: 300;
+            color: rgba(255,255,255,0.7);
+            max-width: 520px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .hero-sub strong { color: #fff; font-weight: 500; }
+
+        /* KPI strip */
+        .hero-kpis {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-top: 56px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: var(--radius-lg);
+            padding: 0;
+            overflow: hidden;
+            flex-wrap: wrap;
+        }
+
+        .kpi-item {
+            flex: 1;
+            min-width: 140px;
+            padding: 24px 28px;
+            text-align: center;
+            border-right: 1px solid rgba(255,255,255,0.12);
+        }
+        .kpi-item:last-child { border-right: none; }
+
+        .kpi-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--green-lime);
+            line-height: 1;
+        }
+        .kpi-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.55);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 4px;
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 28px; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column; align-items: center; gap: 6px;
+            color: rgba(255,255,255,0.35);
+            font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase;
+            animation: bob 2.5s ease-in-out infinite;
+        }
+        @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+        .scroll-chevron {
+            width: 16px; height: 16px;
+            border-right: 1.5px solid rgba(255,255,255,0.3);
+            border-bottom: 1.5px solid rgba(255,255,255,0.3);
+            transform: rotate(45deg);
+        }
+
+        /* ══════════════════════════════
+           LAYOUT
+        ══════════════════════════════ */
+        .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+        .section { padding: 88px 0; }
+
+        .section-tag {
+            display: inline-block;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: clamp(26px, 3.5vw, 40px);
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: var(--ink);
+        }
+        .section-title span { color: var(--blue); }
+
+        .section-desc {
+            margin-top: 10px;
+            color: var(--text-2);
+            font-size: 15px;
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .sep {
+            height: 1px;
+            background: var(--border);
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        /* ══════════════════════════════
+           SCORE CARDS
+        ══════════════════════════════ */
+        .scores-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 18px;
+        }
+        @media(max-width:720px){ .scores-grid{grid-template-columns:1fr;} }
+
+        .score-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+        .score-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-blue);
+            box-shadow: 0 12px 40px rgba(63,111,232,0.08);
+        }
+
+        /* Accent stripe top */
+        .score-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: var(--blue);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .score-card:hover::before { opacity: 1; }
+
+        .score-card.best::before { opacity: 1; background: var(--green); }
+        .score-card.best { border-color: rgba(122,198,140,0.35); }
+
+        /* Decorative circle top-right */
+        .score-card .deco-circle {
+            position: absolute;
+            top: -30px; right: -30px;
+            width: 100px; height: 100px;
+            border-radius: 50%;
+            background: var(--cream);
+            opacity: 0.5;
+        }
+
+        .card-engine {
+            font-size: 10px; font-weight: 600;
+            letter-spacing: 0.15em; text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .ring-wrap {
+            width: 136px; height: 136px;
+            margin: 0 auto 24px;
+            position: relative;
+        }
+
+        .ring-svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .ring-track { fill: none; stroke: var(--cream); stroke-width: 7; }
+        .ring-fill {
+            fill: none; stroke-width: 7; stroke-linecap: round;
+            stroke-dasharray: 340; stroke-dashoffset: 340;
+            transition: stroke-dashoffset 1.8s cubic-bezier(0.4,0,0.2,1);
+        }
+        .ring-blue  { stroke: var(--blue); }
+        .ring-green { stroke: var(--green); }
+
+        .ring-value {
+            position: absolute; inset: 0;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+        }
+        .ring-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 38px; font-weight: 800; line-height: 1;
+        }
+        .num-blue  { color: var(--blue); }
+        .num-green { color: var(--green); }
+        .ring-denom { font-size: 11px; color: var(--text-3); margin-top: 2px; }
+
+        .score-badge {
+            display: inline-block;
+            padding: 5px 14px; border-radius: 100px;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+        }
+        .badge-blue  { background: rgba(63,111,232,0.08); color: var(--blue); border: 1px solid rgba(63,111,232,0.2); }
+        .badge-green { background: rgba(122,198,140,0.12); color: #4a9b5e; border: 1px solid rgba(122,198,140,0.3); }
+
+        /* ══════════════════════════════
+           LLM BREAKDOWN
+        ══════════════════════════════ */
+        .breakdown-block {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .breakdown-block:hover {
+            border-color: var(--border-blue);
+            box-shadow: 0 8px 32px rgba(63,111,232,0.06);
+        }
+
+        .breakdown-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        @media(max-width:860px){ .breakdown-inner{grid-template-columns:1fr;} }
+
+        .breakdown-left {
+            padding: 48px 44px;
+            border-right: 1.5px solid var(--border);
+        }
+        @media(max-width:860px){ .breakdown-left{border-right:none;border-bottom:1.5px solid var(--border);} }
+
+        .breakdown-right {
+            padding: 48px 44px;
+            display: flex; align-items: center;
+            background: var(--bg);
+        }
+
+        .engine-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 24px; font-weight: 700;
+            color: var(--ink);
+            margin-bottom: 32px;
+            display: flex; align-items: center; gap: 12px;
+        }
+
+        .engine-dot {
+            width: 10px; height: 10px; border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-openai { background: var(--ink); }
+        .dot-perp   { background: var(--blue); }
+        .dot-gemini { background: var(--coral); }
+
+        /* bars */
+        .bar-row { margin-bottom: 18px; }
+        .bar-meta { display: flex; justify-content: space-between; margin-bottom: 7px; }
+        .bar-label { font-size: 12px; color: var(--text-2); }
+        .bar-val   { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+        .bar-track {
+            height: 5px;
+            background: var(--cream);
+            border-radius: 100px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%; border-radius: 100px; width: 0;
+            transition: width 1.6s cubic-bezier(0.4,0,0.2,1);
+        }
+        .fill-blue   { background: var(--blue); }
+        .fill-green  { background: var(--green); }
+        .fill-coral  { background: var(--coral); }
+        .fill-lblue  { background: var(--blue-light); }
+
+        /* insight */
+        .insight-box {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 28px 30px;
+            width: 100%;
+            position: relative;
+        }
+
+        .insight-box::before {
+            content: '\201C';
+            font-family: 'Syne', sans-serif;
+            font-size: 72px; line-height: 0;
+            position: absolute; top: 44px; left: 22px;
+            color: var(--blue); opacity: 0.12;
+        }
+
+        .insight-label {
+            font-size: 9px; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            margin-bottom: 14px; padding-left: 2px;
+        }
+        .lbl-blue   { color: var(--blue); }
+        .lbl-green  { color: #4a9b5e; }
+        .lbl-coral  { color: var(--coral); }
+
+        .insight-text {
+            font-size: 14px; color: var(--text-2);
+            line-height: 1.75; font-style: italic;
+        }
+        .insight-text strong { color: var(--ink); font-style: normal; font-weight: 500; }
+
+        /* ══════════════════════════════
+           RECS SECTION
+        ══════════════════════════════ */
+        .recs-wrap {
+            background: var(--blue);
+            border-radius: var(--radius-xl);
+            padding: 64px 56px;
+            position: relative;
+            overflow: hidden;
+        }
+        @media(max-width:720px){ .recs-wrap{padding:44px 28px;border-radius:28px;} }
+
+        /* Circles décor */
+        .recs-wrap::before {
+            content: '';
+            position: absolute; top: -80px; right: -80px;
+            width: 320px; height: 320px; border-radius: 50%;
+            background: rgba(168,255,156,0.1);
+            pointer-events: none;
+        }
+        .recs-wrap::after {
+            content: '';
+            position: absolute; bottom: -60px; left: 40px;
+            width: 200px; height: 200px; border-radius: 50%;
+            background: rgba(174,200,233,0.12);
+            pointer-events: none;
+        }
+
+        .recs-wrap .section-tag { color: var(--green-lime); }
+        .recs-wrap .section-title { color: #fff; }
+        .recs-wrap .section-title span { color: var(--green-lime); }
+        .recs-desc { color: rgba(255,255,255,0.5); margin-top: 10px; font-size: 15px; font-weight: 300; max-width: 500px; }
+
+        .recs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 44px;
+        }
+        @media(max-width:720px){ .recs-grid{grid-template-columns:1fr;} }
+
+        .rec-card {
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid rgba(255,255,255,0.12);
+            border-radius: var(--radius);
+            padding: 24px;
+            display: flex; gap: 18px;
+            transition: background 0.3s, border-color 0.3s;
+            position: relative;
+        }
+        .rec-card:hover {
+            background: rgba(255,255,255,0.12);
+            border-color: rgba(168,255,156,0.4);
+        }
+
+        .rec-num {
+            flex-shrink: 0;
+            width: 36px; height: 36px; border-radius: 10px;
+            background: rgba(168,255,156,0.15);
+            border: 1px solid rgba(168,255,156,0.3);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 14px; font-weight: 700;
+            color: var(--green-lime);
+        }
+
+        .rec-body h4 {
+            font-family: 'Syne', sans-serif;
+            font-size: 14px; font-weight: 700;
+            color: #fff; margin-bottom: 6px;
+        }
+        .rec-body p { font-size: 13px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+        /* ══════════════════════════════
+           COMPETITIVE SECTION
+        ══════════════════════════════ */
+        .comp-grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+        @media(max-width:860px){ .comp-grid{grid-template-columns:repeat(2,1fr);} }
+        @media(max-width:560px){ .comp-grid{grid-template-columns:1fr;} }
+
+        .comp-card {
+            background: var(--surface);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius);
+            padding: 26px 22px;
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        .comp-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(193,101,101,0.3);
+            box-shadow: 0 10px 36px rgba(193,101,101,0.07);
+        }
+
+        /* color accent left border */
+        .comp-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 3px; height: 100%;
+            background: var(--coral);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .comp-card:hover::before { opacity: 1; }
+
+        /* Decorative circle */
+        .comp-card .deco {
+            position: absolute; bottom: -24px; right: -24px;
+            width: 80px; height: 80px; border-radius: 50%;
+            background: var(--cream);
+            opacity: 0.6;
+        }
+
+        .comp-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+
+        .comp-name {
+            font-family: 'Syne', sans-serif;
+            font-size: 17px; font-weight: 700; color: var(--ink);
+        }
+        .comp-country { font-size: 10px; color: var(--text-3); margin-top: 3px; letter-spacing: 0.06em; }
+
+        .threat-pill {
+            font-size: 9px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            padding: 4px 10px; border-radius: 100px;
+            flex-shrink: 0;
+        }
+        .threat-hi  { background: rgba(193,101,101,0.1); color: var(--coral); border: 1px solid rgba(193,101,101,0.25); }
+        .threat-mid { background: rgba(63,111,232,0.08); color: var(--blue); border: 1px solid rgba(63,111,232,0.2); }
+        .threat-lo  { background: rgba(122,198,140,0.1); color: #4a9b5e; border: 1px solid rgba(122,198,140,0.25); }
+
+        .comp-desc { font-size: 12.5px; color: var(--text-2); line-height: 1.65; margin-bottom: 14px; }
+
+        .comp-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 16px; }
+        .tag {
+            font-size: 10px; color: var(--text-3);
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 100px; padding: 3px 9px;
+        }
+
+        /* AEO mini bar */
+        .comp-aeo { padding-top: 14px; border-top: 1px solid var(--border); }
+        .comp-aeo-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+        .comp-aeo-lbl { font-size: 9px; color: var(--text-3); letter-spacing: 0.08em; text-transform: uppercase; }
+        .comp-aeo-val { font-size: 9px; font-weight: 700; color: var(--coral); }
+        .comp-aeo-track { height: 3px; background: var(--cream); border-radius: 100px; overflow: hidden; }
+        .comp-aeo-fill {
+            height: 100%; border-radius: 100px;
+            background: var(--coral); opacity: 0.65;
+            width: 0; transition: width 1.6s 0.3s cubic-bezier(0.4,0,0.2,1);
+        }
+
+        /* ── WINS BANNER ── */
+        .wins-banner {
+            background: linear-gradient(135deg, rgba(63,111,232,0.06) 0%, rgba(122,198,140,0.08) 100%);
+            border: 1.5px solid rgba(63,111,232,0.18);
+            border-radius: var(--radius-lg);
+            padding: 36px 44px;
+            display: flex; gap: 36px; align-items: center; flex-wrap: wrap;
+        }
+        @media(max-width:720px){ .wins-banner{padding:28px 24px;} }
+
+        .wins-left { flex: 1; min-width: 240px; }
+        .wins-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px;
+        }
+        .wins-sub { font-size: 13px; color: var(--text-2); line-height: 1.65; }
+
+        .wins-right { display: flex; gap: 28px; flex-wrap: wrap; }
+        .win-stat { text-align: center; }
+        .win-num {
+            font-family: 'Syne', sans-serif;
+            font-size: 30px; font-weight: 800;
+            color: var(--blue);
+        }
+        .win-num.green { color: #4a9b5e; }
+        .win-label { font-size: 10px; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; }
+
+        /* ══════════════════════════════
+           FOOTER
+        ══════════════════════════════ */
+        footer {
+            background: var(--ink);
+            padding: 36px 24px;
+        }
+        .footer-inner {
+            max-width: 1120px; margin: 0 auto;
+            display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+        .footer-brand {
+            font-family: 'Syne', sans-serif;
+            font-size: 16px; font-weight: 700; color: #fff;
+        }
+        .footer-brand span { color: var(--green-lime); }
+        .footer-meta { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+        /* ══════════════════════════════
+           REVEAL ANIMATION
+        ══════════════════════════════ */
+        .reveal {
+            opacity: 0; transform: translateY(24px);
+            transition: opacity 0.65s, transform 0.65s;
+        }
+        .reveal.on { opacity: 1; transform: none; }
+        .d1 { transition-delay: 0.05s; }
+        .d2 { transition-delay: 0.12s; }
+        .d3 { transition-delay: 0.19s; }
+    </style>
+</head>
+<body>
+
+<!-- ════════ HERO ════════ -->
+<header class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+        <div class="hero-eyebrow">
+            <span class="dot-live"></span>
+            AEO Intelligence Report · 27 Mayo 2026
+        </div>
+        <h1 class="hero-title">
+            UPAGO en la mente<br>de los <span class="accent">motores de IA</span>
+        </h1>
+        <p class="hero-sub">
+            Análisis de visibilidad, autoridad y posicionamiento de <strong>UPAGO</strong> en los tres grandes modelos de respuesta del mercado global.
+        </p>
+        <div class="hero-kpis">
+            <div class="kpi-item">
+                <div class="kpi-num" id="avg-cnt">0</div>
+                <div class="kpi-label">Score AEO promedio</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-num">3</div>
+                <div class="kpi-label">LLMs evaluados</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-num">5</div>
+                <div class="kpi-label">Dimensiones analizadas</div>
+            </div>
+            <div class="kpi-item">
+                <div class="kpi-num">7</div>
+                <div class="kpi-label">Competidores mapeados</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-scroll"><div class="scroll-chevron"></div>Scroll</div>
+</header>
+
+<main>
+
+    <!-- ════════ S1: SCORES ════════ -->
+    <section class="section">
+        <div class="container">
+            <div class="reveal" style="margin-bottom:48px;">
+                <div class="section-tag">01 — Resumen global</div>
+                <h2 class="section-title">Rendimiento en <span>motores de respuesta</span></h2>
+                <p class="section-desc">Puntuación compuesta: reconocimiento, posición, presencia, percepción y cuota de voz.</p>
+            </div>
+
+            <div class="scores-grid">
+                <div class="score-card reveal d1">
+                    <div class="deco-circle"></div>
+                    <div class="card-engine">OpenAI / ChatGPT</div>
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 120 120">
+                            <circle class="ring-track" cx="60" cy="60" r="54"/>
+                            <circle class="ring-fill ring-blue" cx="60" cy="60" r="54" data-val="74"/>
+                        </svg>
+                        <div class="ring-value">
+                            <span class="ring-num num-blue">74</span>
+                            <span class="ring-denom">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-badge badge-blue">Rendimiento Alto</div>
+                </div>
+
+                <div class="score-card best reveal d2">
+                    <div class="deco-circle"></div>
+                    <div class="card-engine">Perplexity AI</div>
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 120 120">
+                            <circle class="ring-track" cx="60" cy="60" r="54"/>
+                            <circle class="ring-fill ring-green" cx="60" cy="60" r="54" data-val="80"/>
+                        </svg>
+                        <div class="ring-value">
+                            <span class="ring-num num-green">80</span>
+                            <span class="ring-denom">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-badge badge-green">Mejor puntuación ↑</div>
+                </div>
+
+                <div class="score-card reveal d3">
+                    <div class="deco-circle"></div>
+                    <div class="card-engine">Google Gemini</div>
+                    <div class="ring-wrap">
+                        <svg class="ring-svg" viewBox="0 0 120 120">
+                            <circle class="ring-track" cx="60" cy="60" r="54"/>
+                            <circle class="ring-fill ring-blue" cx="60" cy="60" r="54" data-val="70"/>
+                        </svg>
+                        <div class="ring-value">
+                            <span class="ring-num num-blue">70</span>
+                            <span class="ring-denom">/100</span>
+                        </div>
+                    </div>
+                    <div class="score-badge badge-blue">Rendimiento Sólido</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- ════════ S2: BREAKDOWN ════════ -->
+    <section class="section">
+        <div class="container">
+            <div class="reveal" style="margin-bottom:48px;">
+                <div class="section-tag">02 — Análisis detallado</div>
+                <h2 class="section-title">Diagnóstico por <span>motor de IA</span></h2>
+                <p class="section-desc">Cómo cada LLM percibe, procesa y referencia a UPAGO ante consultas de alta dirección financiera.</p>
+            </div>
+
+            <!-- OpenAI -->
+            <div class="breakdown-block reveal">
+                <div class="breakdown-inner">
+                    <div class="breakdown-left">
+                        <div class="engine-name"><span class="engine-dot dot-openai"></span>OpenAI ChatGPT</div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Reconocimiento de Marca</span><span class="bar-val">65/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="65"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Posición en el Mercado</span><span class="bar-val">78/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="78"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Calidad de la Presencia</span><span class="bar-val">82/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-green" data-w="82"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Percepción de Marca</span><span class="bar-val">72/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="72"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Cuota de Voz</span><span class="bar-val">58/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-coral" data-w="58"></div></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-right">
+                        <div class="insight-box">
+                            <div class="insight-label lbl-blue">Percepción · OpenAI</div>
+                            <p class="insight-text">ChatGPT categoriza a UPAGO como una <strong>solución técnica robusta</strong> para gestión de cobros recurrentes. Valora su pertenencia a redes gremiales chilenas como factor de autoridad. Su punto débil percibido: baja cuota de voz frente a players con mayor historial mediático en búsquedas amplias de "fintech recaudación".</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Perplexity -->
+            <div class="breakdown-block reveal">
+                <div class="breakdown-inner">
+                    <div class="breakdown-right" style="order:2">
+                        <div class="insight-box">
+                            <div class="insight-label lbl-green">Percepción · Perplexity AI</div>
+                            <p class="insight-text">El motor con mayor puntuación AEO para UPAGO. Perplexity rastrea <strong>alianzas recientes y cobertura en medios especializados</strong>, posicionando a UPAGO como herramienta tecnológicamente vigente. Las certificaciones <strong>ISO 27001 y PCI DSS</strong> son diferenciadores críticos para empresas B2B con altos estándares de gobernanza.</p>
+                        </div>
+                    </div>
+                    <div class="breakdown-left" style="order:1; border-right:none; border-left:1.5px solid var(--border);">
+                        <div class="engine-name"><span class="engine-dot dot-perp"></span>Perplexity AI</div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Reconocimiento de Marca</span><span class="bar-val">75/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-green" data-w="75"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Posición en el Mercado</span><span class="bar-val">84/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-green" data-w="84"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Calidad de la Presencia</span><span class="bar-val">88/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-green" data-w="88"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Percepción de Marca</span><span class="bar-val">80/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-green" data-w="80"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Cuota de Voz</span><span class="bar-val">72/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="72"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gemini -->
+            <div class="breakdown-block reveal">
+                <div class="breakdown-inner">
+                    <div class="breakdown-left">
+                        <div class="engine-name"><span class="engine-dot dot-gemini"></span>Google Gemini</div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Reconocimiento de Marca</span><span class="bar-val">62/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="62"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Posición en el Mercado</span><span class="bar-val">74/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="74"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Calidad de la Presencia</span><span class="bar-val">78/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-blue" data-w="78"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Percepción de Marca</span><span class="bar-val">68/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-coral" data-w="68"></div></div>
+                        </div>
+                        <div class="bar-row">
+                            <div class="bar-meta"><span class="bar-label">Cuota de Voz</span><span class="bar-val">55/100</span></div>
+                            <div class="bar-track"><div class="bar-fill fill-coral" data-w="55"></div></div>
+                        </div>
+                    </div>
+                    <div class="breakdown-right">
+                        <div class="insight-box">
+                            <div class="insight-label lbl-coral">Percepción · Google Gemini</div>
+                            <p class="insight-text">Gemini se apoya en la <strong>autoridad del dominio y la relevancia local</strong>. Reconoce a UPAGO como actor clave en el B2B chileno, pero prioriza competidores con mayor tráfico histórico en búsquedas genéricas. La palanca más eficaz: <strong>Schema Markup estructurado</strong> y cobertura en medios con alto Domain Authority indexados por Google News.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- ════════ S3: RECS ════════ -->
+    <section class="section">
+        <div class="container">
+            <div class="recs-wrap reveal">
+                <div class="section-tag">03 — Acciones estratégicas</div>
+                <h2 class="section-title">Próximos pasos para <span>dominar el AEO</span></h2>
+                <p class="recs-desc">Estrategias concretas para que UPAGO sea la respuesta que los motores de IA entregan ante una consulta de alta dirección financiera.</p>
+
+                <div class="recs-grid">
+                    <div class="rec-card">
+                        <div class="rec-num">01</div>
+                        <div class="rec-body">
+                            <h4>Amplificar Cuota de Voz Digital</h4>
+                            <p>PR en medios financieros de países hispanohablantes —América Economía, El Economista, Expansión MX— para multiplicar menciones de terceros que alimentan los modelos de entrenamiento.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <div class="rec-num">02</div>
+                        <div class="rec-body">
+                            <h4>Schema Markup para Answer Engines</h4>
+                            <p>Implementar Organization, FAQPage y HowTo en el sitio para que Gemini y Bing AI extraigan respuestas directas ante consultas sobre conciliación y cobranza preventiva.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <div class="rec-num">03</div>
+                        <div class="rec-body">
+                            <h4>Autoridad vía Social Proof</h4>
+                            <p>Activar reseñas verificadas en G2, Capterra y Google Business con casos reales de CFOs y directores de Tesorería. Las señales de usuarios reales son factor crítico para los LLMs en sectores regulados.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <div class="rec-num">04</div>
+                        <div class="rec-body">
+                            <h4>Thought Leadership con White Papers</h4>
+                            <p>Publicar investigaciones propias sobre fuga de ingresos en mercados hispanohablantes, firmadas por el equipo ejecutivo. Estos documentos se convierten en fuente de autoridad que los LLMs citan de forma orgánica.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <div class="rec-num">05</div>
+                        <div class="rec-body">
+                            <h4>Podcast & Video Long-form</h4>
+                            <p>Contenido de video con transcripción indexable orientado a CFOs y directores de Finanzas para ampliar la huella semántica de UPAGO en búsquedas conversacionales de alta intención.</p>
+                        </div>
+                    </div>
+                    <div class="rec-card">
+                        <div class="rec-num">06</div>
+                        <div class="rec-body">
+                            <h4>Wikipedia & Wikidata Presence</h4>
+                            <p>Crear y enriquecer la ficha de UPAGO en Wikipedia y Wikidata, fuentes primarias del grafo de conocimiento de ChatGPT y Gemini. Sin presencia ahí, la marca es invisible para los modelos de razonamiento general.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="sep"></div>
+
+    <!-- ════════ S4: COMPETITIVE ════════ -->
+    <section class="section" style="padding-bottom:112px;">
+        <div class="container">
+            <div class="reveal" style="margin-bottom:48px;">
+                <div class="section-tag">04 — Inteligencia competitiva</div>
+                <h2 class="section-title">El tablero de <span>batalla real</span></h2>
+                <p class="section-desc">Los actores que compiten por el mismo query, el mismo presupuesto y el mismo espacio mental del CFO. Sin filtros.</p>
+            </div>
+
+            <div class="comp-grid">
+
+                <div class="comp-card reveal d1">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">TOKU</div><div class="comp-country">🇨🇱 Chile · Regional</div></div>
+                        <div class="threat-pill threat-hi">Amenaza Alta</div>
+                    </div>
+                    <p class="comp-desc">Plataforma de pagos B2B con fuerte presencia en Chile, Perú y Colombia. Compite directamente en cobranza recurrente con presupuesto de marketing superior al promedio del sector. Sus integraciones con ERP son su mayor baza.</p>
+                    <div class="comp-tags"><span class="tag">Pagos recurrentes</span><span class="tag">ERP</span><span class="tag">API-first</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">61/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="61"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d2">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Kushki</div><div class="comp-country">🇪🇨 Ecuador · Multilatina</div></div>
+                        <div class="threat-pill threat-hi">Amenaza Alta</div>
+                    </div>
+                    <p class="comp-desc">Infraestructura de pagos de alto volumen con presencia en 5 países hispanohablantes. Muy fuerte en grandes empresas. AEO sólido gracias a rondas de inversión ampliamente cubiertas por prensa especializada.</p>
+                    <div class="comp-tags"><span class="tag">Infraestructura</span><span class="tag">Enterprise</span><span class="tag">Multipaís</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">68/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="68"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d3">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Duemint</div><div class="comp-country">🇨🇱 Chile</div></div>
+                        <div class="threat-pill threat-mid">Amenaza Media</div>
+                    </div>
+                    <p class="comp-desc">Especializado en automatización de recordatorios y conciliación B2B. Compite en cobranza preventiva. Ventaja: integraciones con más de 100 sistemas ERP locales y facilidad de onboarding para Pymes.</p>
+                    <div class="comp-tags"><span class="tag">Conciliación</span><span class="tag">+100 ERPs</span><span class="tag">Pyme</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">54/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="54"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d1">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Colektia</div><div class="comp-country">🇲🇽 México</div></div>
+                        <div class="threat-pill threat-mid">Amenaza Media</div>
+                    </div>
+                    <p class="comp-desc">Recuperación de cartera morosa mediante IA conversacional. Fuerte en México para colecciones masivas. No compite en conciliación bancaria, pero sí por el presupuesto de recuperación de deuda.</p>
+                    <div class="comp-tags"><span class="tag">IA conversacional</span><span class="tag">Cobranza masiva</span><span class="tag">México</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">49/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="49"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d2">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Moonflow</div><div class="comp-country">🇲🇽 México · 🇨🇱 Chile</div></div>
+                        <div class="threat-pill threat-mid">Amenaza Media</div>
+                    </div>
+                    <p class="comp-desc">Plataforma cloud para gestión de cuentas por cobrar orientada a empresas financieras y de servicios. Buena presencia visual en Google. AEO creciente con contenido editorial bien trabajado.</p>
+                    <div class="comp-tags"><span class="tag">CxC Management</span><span class="tag">SaaS Cloud</span><span class="tag">Finanzas corp.</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">52/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="52"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d3">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Flow</div><div class="comp-country">🇨🇱 Chile</div></div>
+                        <div class="threat-pill threat-lo">Amenaza Baja</div>
+                    </div>
+                    <p class="comp-desc">Líder en medios de pago online para e-commerce y Pymes en Chile. Alta penetración de marca pero sin capacidades de aseguramiento de ingresos ni conciliación bancaria automatizada para corporativos.</p>
+                    <div class="comp-tags"><span class="tag">E-commerce</span><span class="tag">Pasarela</span><span class="tag">Pyme</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">58/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="58"></div></div>
+                    </div>
+                </div>
+
+                <div class="comp-card reveal d1">
+                    <div class="deco"></div>
+                    <div class="comp-head">
+                        <div><div class="comp-name">Savio</div><div class="comp-country">🇲🇽 México</div></div>
+                        <div class="threat-pill threat-lo">Amenaza Baja</div>
+                    </div>
+                    <p class="comp-desc">Centrado en facturación electrónica CFDI 4.0 y conciliación con IA para el ecosistema del SAT. Excelente SEO local en México, pero nicho muy específico que no escala fácilmente a otros países de habla hispana.</p>
+                    <div class="comp-tags"><span class="tag">CFDI 4.0</span><span class="tag">SAT México</span><span class="tag">Facturación</span></div>
+                    <div class="comp-aeo">
+                        <div class="comp-aeo-meta"><span class="comp-aeo-lbl">AEO Score estimado</span><span class="comp-aeo-val">44/100</span></div>
+                        <div class="comp-aeo-track"><div class="comp-aeo-fill" data-w="44"></div></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- WINS -->
+            <div class="wins-banner reveal">
+                <div class="wins-left">
+                    <div class="wins-title">UPAGO supera a la competencia donde importa</div>
+                    <p class="wins-sub">Ningún competidor mapeado combina conciliación bancaria automatizada en tiempo real + cobranza preventiva + cumplimiento ISO 27001/PCI DSS + expansión multipaís en un solo producto. Esa es la brecha a comunicar.</p>
+                </div>
+                <div class="wins-right">
+                    <div class="win-stat">
+                        <div class="win-num">74.7</div>
+                        <div class="win-label">Score AEO UPAGO</div>
+                    </div>
+                    <div class="win-stat">
+                        <div class="win-num">55.1</div>
+                        <div class="win-label">Score AEO competencia</div>
+                    </div>
+                    <div class="win-stat">
+                        <div class="win-num green">+35%</div>
+                        <div class="win-label">Ventaja visibilidad IA</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        <div class="footer-brand"><span>U</span>PAGO · AEO Intelligence</div>
+        <div class="footer-meta">Reporte generado · 27 Mayo 2026 · Uso interno estratégico</div>
+        <div class="footer-meta">AEO Analytics v3.0 · <span style="color:var(--green-lime)">upago.cl</span></div>
+    </div>
+</footer>
+
+<script>
+    /* ── Intersection Observer ── */
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            if (entry.target.classList.contains('reveal')) entry.target.classList.add('on');
+
+            entry.target.querySelectorAll('.ring-fill').forEach(r => {
+                const val = parseInt(r.getAttribute('data-val'));
+                const c = 2 * Math.PI * 54;
+                setTimeout(() => { r.style.strokeDashoffset = c - (val / 100) * c; }, 150);
+            });
+
+            entry.target.querySelectorAll('.bar-fill').forEach(b => {
+                setTimeout(() => { b.style.width = b.getAttribute('data-w') + '%'; }, 200);
+            });
+
+            entry.target.querySelectorAll('.comp-aeo-fill').forEach(b => {
+                setTimeout(() => { b.style.width = b.getAttribute('data-w') + '%'; }, 350);
+            });
+        });
+    }, { threshold: 0.08 });
+
+    document.querySelectorAll('.reveal, .breakdown-block, .comp-card, .wins-banner').forEach(el => io.observe(el));
+
+    /* ── Init rings ── */
+    document.querySelectorAll('.ring-fill').forEach(r => {
+        const c = 2 * Math.PI * 54;
+        r.style.strokeDasharray = c;
+        r.style.strokeDashoffset = c;
+    });
+
+    /* ── Count-up ── */
+    const avgEl = document.getElementById('avg-cnt');
+    let done = false;
+    const avgObs = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting && !done) {
+            done = true;
+            let v = 0; const target = 74.7;
+            const t = setInterval(() => {
+                v += target / (1200 / 16);
+                if (v >= target) { clearInterval(t); avgEl.textContent = '74.7'; return; }
+                avgEl.textContent = v.toFixed(1);
+            }, 16);
+        }
+    }, { threshold: 0.5 });
+    avgObs.observe(avgEl);
+</script>
+</body>
+</html>
